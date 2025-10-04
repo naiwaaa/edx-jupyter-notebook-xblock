@@ -1,0 +1,100 @@
+[tool.poetry]
+name = "jupyter-notebook-xblock"
+version = "0.1.0"
+description = "Open edX XBlock to embed or launch Jupyter Notebooks."
+authors = ["Tho Nguyen <contact@naiwaaa.simplelogin.com>"]
+readme = "README.md"
+repository = "https://github.com/naiwaaa/edx-jupyter-notebook-xblock"
+
+[tool.poetry.dependencies]
+python = "^3.7"
+XBlock = "^1.4.0"
+xblock-utils = "^2.1.1"
+nbconvert = "^6.0.7"
+nbformat = "^5.1.3"
+requests = "^2.25.0"
+
+[tool.poetry.dev-dependencies]
+jupyterlab = "^3.0.16"
+matplotlib = "^3.4.2"
+numpy = "^1.21.0"
+Django = "^2.2.23"
+djangorestframework = "^3.9.4"
+djangorestframework-stubs = "^1.4.0"
+flake8 = "^3.9.1"
+flake8-docstrings = "^1.6.0"
+flake8-rst-docstrings = "^0.2.3"
+flake8-commas = "^2.0.0"
+flake8-comprehensions = "^3.4.0"
+flake8-bugbear = "^21.4.3"
+flake8-eradicate = "^1.0.0"
+flake8-bandit = "^2.1.2"
+flake8-pytest-style = "^1.4.1"
+pylint = "^2.8.2"
+darglint = "^1.8.0"
+isort = "^5.8.0"
+mypy = "^0.812"
+black = "^21.5b0"
+pre-commit = "^2.12.1"
+pytest = "^6.2.4"
+pytest-cov = "^2.11.1"
+pytest-mock = "^3.6.1"
+pytest-randomly = "^3.7.0"
+pyupgrade = "^2.14.0"
+safety = "^1.10.3"
+
+[tool.poetry.plugins."xblock.v1"]
+embed_notebook = "jupyter_notebook_xblock:NotebookEmbedderXBlock"
+launch_notebook = "jupyter_notebook_xblock:NotebookLauncherXBlock"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.isort]
+profile = "black"
+length_sort = true
+sections = "FUTURE,TYPING,STDLIB,TEST,THIRDPARTY,SECONDPARTY,FIRSTPARTY,LOCALFOLDER"
+known_typing = "typing,types,typing_extensions,mypy,mypy_extensions"
+known_test = "pytest,pytest_mock"
+known_secondparty = "xblock,xblockutils"
+known_firstparty = "jupyter_notebook_xblock"
+
+[tool.black]
+line-length = 90
+target-version = ["py37"]
+
+[tool.pylint.MASTER]
+jobs = 1
+extension-pkg-whitelist = ""
+
+[tool.pylint.BASIC]
+module-naming-style = "any"
+
+[tool.pylint."MESSAGES CONTROL"]
+disable = [
+  "missing-module-docstring",
+  "missing-function-docstring",
+  "too-few-public-methods",
+]
+
+[tool.pylint."SIMILARITIES"]
+min-similarity-lines = 6
+ignore-imports = "yes"
+
+[tool.pylint.DESIGN]
+max-args = 10
+
+[tool.semantic_release]
+branch = "main"
+version_variable = ["jupyter_notebook_xblock/__init__.py:__version__"]
+version_toml = ["pyproject.toml:tool.poetry.version"]
+version_source = "tag"
+commit_version_number = true
+commit_subject = "chore(release): Release v{version} [skip ci]"
+commit_message = ""
+commit_author = "GitLab CI <gitlab-ci@example.com>"
+upload_to_pypi = false
+remove_dist = false
+build_command = "poetry build"
+hvcs = "gitlab"
